@@ -120,6 +120,7 @@
                 const card = container.querySelector('.team-card');
                 if (!card) return;
                 container.addEventListener('mousemove', function(e) {
+                    if (window.innerWidth <= 992 || window.matchMedia('(pointer: coarse)').matches) return;
                     const rect = this.getBoundingClientRect();
                     const xRotation = -(((e.clientY - rect.top) - rect.height / 2) / rect.height) * 25; 
                     const yRotation = (((e.clientX - rect.left) - rect.width / 2) / rect.width) * 25;
@@ -362,6 +363,161 @@
         }
 
         // ==========================================
+        // 5B. ESCAPE ROOM 3.0 (UTKARSH 2K27 FLAGSHIP) LOGIC
+        // ==========================================
+        const escapePastEditionsBtn = document.getElementById('escapePastEditionsBtn');
+
+        function scrollToEscapeRoomPast() {
+            // Ensure we navigate to the Events section
+            switchSection('#events');
+
+            // Switch to Council 2.0 tab to display Escape Room 2.0
+            const eventsContainer = document.querySelector('#events.tab-container');
+            if (eventsContainer) {
+                const tabBtns = eventsContainer.querySelectorAll('.tab-btn');
+                const tabContents = eventsContainer.querySelectorAll('.tab-content');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                const c2Btn = eventsContainer.querySelector('.tab-btn[data-tab="ev-c2"]');
+                const c2Content = eventsContainer.querySelector('#ev-c2');
+                if (c2Btn && c2Content) {
+                    c2Btn.classList.add('active');
+                    c2Content.classList.add('active');
+                }
+            }
+
+            // Scroll smoothly to the Escape Room 2.0 card and emphasize it
+            setTimeout(() => {
+                const escapeCard = document.getElementById('escapeRoom2Card');
+                if (escapeCard) {
+                    if (typeof lenis !== 'undefined' && lenis) {
+                        lenis.scrollTo(escapeCard, { offset: -90, duration: 1.2 });
+                    } else {
+                        escapeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    escapeCard.style.transition = 'box-shadow 0.6s ease, transform 0.6s ease';
+                    escapeCard.style.boxShadow = '0 0 35px rgba(225, 29, 72, 0.45)';
+                    escapeCard.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        escapeCard.style.boxShadow = '';
+                        escapeCard.style.transform = '';
+                    }, 2200);
+                }
+            }, 180);
+        }
+
+        if (escapePastEditionsBtn) {
+            escapePastEditionsBtn.addEventListener('click', scrollToEscapeRoomPast);
+        }
+
+        // 3D Parallax Tilt & Floating Physics on Escape Room Banner Card
+        const escapeBanner = document.getElementById('escapeRoomBanner');
+        if (escapeBanner && typeof gsap !== 'undefined') {
+            escapeBanner.addEventListener('mousemove', function(e) {
+                if (window.innerWidth <= 992 || window.matchMedia('(pointer: coarse)').matches) return;
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                const tiltX = -(y / rect.height) * 9;
+                const tiltY = (x / rect.width) * 9;
+
+                gsap.to(this, {
+                    rotationX: tiltX,
+                    rotationY: tiltY,
+                    duration: 0.5,
+                    ease: "power2.out",
+                    transformPerspective: 1200
+                });
+
+                // Parallax depth on the image container
+                const imgContainer = this.querySelector('.escape-img-container');
+                if (imgContainer) {
+                    gsap.to(imgContainer, {
+                        x: (x / rect.width) * 14,
+                        y: (y / rect.height) * 14,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                }
+
+                // Multi-plane parallax on floating background glyphs
+                const glyphs = this.querySelectorAll('.enigma-glyph');
+                glyphs.forEach((glyph, index) => {
+                    const factor = (index + 1) * 6;
+                    gsap.to(glyph, {
+                        x: -(x / rect.width) * factor,
+                        y: -(y / rect.height) * factor,
+                        duration: 0.6,
+                        ease: "power2.out"
+                    });
+                });
+
+                // Parallax depth on corner flames
+                const cornerFlames = this.querySelectorAll('.corner-flame');
+                cornerFlames.forEach((flame, index) => {
+                    const factor = (index % 2 === 0 ? 1 : -1) * 8;
+                    gsap.to(flame, {
+                        x: (x / rect.width) * factor,
+                        y: (y / rect.height) * factor,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            escapeBanner.addEventListener('mouseleave', function() {
+                gsap.to(this, {
+                    rotationX: 0,
+                    rotationY: 0,
+                    duration: 0.9,
+                    ease: "power3.out"
+                });
+
+                const imgContainer = this.querySelector('.escape-img-container');
+                if (imgContainer) {
+                    gsap.to(imgContainer, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.9,
+                        ease: "power3.out"
+                    });
+                }
+
+                const glyphs = this.querySelectorAll('.enigma-glyph');
+                glyphs.forEach(glyph => {
+                    gsap.to(glyph, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.9,
+                        ease: "power3.out"
+                    });
+                });
+
+                const cornerFlames = this.querySelectorAll('.corner-flame');
+                cornerFlames.forEach(flame => {
+                    gsap.to(flame, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.9,
+                        ease: "power3.out"
+                    });
+                });
+            });
+        }
+
+        // Live Enigma Milliseconds Scrambler for HUD Timer
+        const timerMs = document.querySelector('#escapeLiveTimer .timer-ms');
+        if (timerMs) {
+            let ms = 0;
+            setInterval(() => {
+                ms = (ms + 7) % 100;
+                timerMs.textContent = '.' + (ms < 10 ? '0' : '') + ms;
+            }, 70);
+        }
+
+        // ==========================================
         // 6. SELECTED MEMBERS (AUDITION RESULTS) DATA & NAME SEARCH LOGIC
         // ==========================================
         // Official list of selected members of Word Wizards from Auditions
@@ -378,7 +534,7 @@
             { name: "Aditya Yadav", branch: "AIML", section: "I", departments: ["Technical"] },
             { name: "Adrika Bhadauria", branch: "CSE", section: "B", departments: ["Technical","Anchoring"] },
             { name: "Afshara", branch: "CSE", section: "B", departments: ["Technical"] },
-            { name: "Akash Singh", branch: "CS", section: "W", departments: ["Technical", "Video Editing"] },
+            { name: "Akash Singh", branch: "CS", section: "W", departments: ["Technical","Video Editing"] },
             { name: "Akshat Aggarwal", branch: "CSE", section: "A", departments: ["Technical"] },
             { name: "Akshay", branch: "CST", section: "O", departments: ["Technical","Content"] },
             { name: "Akshit Mishra", branch: "AIML", section: "T", departments: ["Technical","PR & Sponsorship","Content"] },
@@ -388,6 +544,8 @@
             { name: "Ambika Jha", branch: "AIDS", section: "M", departments: ["Technical","Anchoring","Video Editing"] },
             { name: "Amitanshu Srivastava", branch: "CS", section: "W", departments: ["Technical","Graphics","Content"] },
             { name: "Amlesh Mishra", branch: "AIDS", section: "M", departments: ["Technical","Content","Graphics"] },
+            { name: "Anika Kotnala", branch: "CST", section: "V", departments: ["Social Media"] },
+            { name: "Aniket", branch: "ME", section: "G&H", departments: ["Event"] },
             { name: "Anjali Yadav", branch: "IT", section: "F", departments: ["Social Media"] },
             { name: "Ankit Kumar", branch: "AIML", section: "J", departments: ["Technical","Event"] },
             { name: "Ankit Kumar Prajapati", branch: "IT", section: "F", departments: ["Technical"] },
@@ -399,6 +557,8 @@
             { name: "Arnav Nagpal", branch: "AIML", section: "I", departments: ["Technical"] },
             { name: "Arnav Shrivastav", branch: "AIML", section: "J", departments: ["Technical","Graphics"] },
             { name: "Aryan Chanana", branch: "AIDS", section: "L", departments: ["Technical"] },
+            { name: "Aryan Shahi", branch: "IT", section: "E", departments: ["PR & Sponsorship"] },
+            { name: "Ashika Sethi", branch: "CSE", section: "C", departments: ["Social Media"] },
             { name: "Ashish Kumar Dwivedi", branch: "CSE", section: "C", departments: ["Technical","Content"] },
             { name: "Atharv Gupta", branch: "AIDS", section: "U", departments: ["Creative"] },
             { name: "Avni", branch: "AIDS", section: "U", departments: ["Graphics","Creative"] },
@@ -408,14 +568,16 @@
             { name: "Ayush Jha", branch: "AIDS", section: "M", departments: ["PR & Sponsorship"] },
             { name: "Ayush Kaushik", branch: "AIML", section: "K", departments: ["Creative"] },
             { name: "Bhavik Bhasin", branch: "IT", section: "E", departments: ["Event","PR & Sponsorship"] },
+            { name: "Bhavishika Rana", branch: "CSE", section: "C", departments: ["Event"] },
             { name: "Bhavya Jain", branch: "AIML", section: "I", departments: ["Technical","Content"] },
             { name: "Bhavya Jain", branch: "ME", section: "G&H", departments: ["Graphics"] },
+            { name: "Bhoomika", branch: "AIDS", section: "N", departments: ["Event","Creative"] },
             { name: "Bhumika Kandpal", branch: "AIDS", section: "N", departments: ["Technical","PR & Sponsorship","Creative"] },
             { name: "Chetanya Verma", branch: "AIML", section: "T", departments: ["Technical","Social Media","Video Editing"] },
             { name: "Daksh Jain", branch: "CST", section: "O", departments: ["Video Editing"] },
             { name: "Daksh Kaushik", branch: "AIML", section: "T", departments: ["Technical"] },
             { name: "Deepak Maurya", branch: "CS", section: "W", departments: ["Event","PR & Sponsorship"] },
-            { name: "Dev", branch: "AIDS", section: "M", departments: ["Social Media","Video Editing"] },
+            { name: "Dev", branch: "AIDS", section: "M", departments: ["Social Media","Video Editing","Anchoring"] },
             { name: "Dev Bhardwaj", branch: "CSE", section: "C", departments: ["Technical","Anchoring","PR & Sponsorship"] },
             { name: "Devansh Jha", branch: "ECE", section: "R", departments: ["Technical","Event"] },
             { name: "Devika Yadav", branch: "AIDS", section: "N", departments: ["Technical","Anchoring","Event"] },
@@ -427,7 +589,7 @@
             { name: "Farhan", branch: "AIDS", section: "M", departments: ["Technical","Graphics","PR & Sponsorship"] },
             { name: "Farhan Ahmed", branch: "AIML", section: "J", departments: ["Technical"] },
             { name: "Garv Chawla", branch: "AIDS", section: "N", departments: ["Technical","Event","Creative"] },
-            { name: "Ginishka Arora", branch: "AIDS", section: "M", departments: ["Technical", "Video Editing"] },
+            { name: "Ginishka Arora", branch: "AIDS", section: "M", departments: ["Technical","Video Editing"] },
             { name: "Gouri Saroch", branch: "CSE", section: "C", departments: ["Technical"] },
             { name: "Gyan Prakash", branch: "CSE", section: "Q", departments: ["Technical","Event"] },
             { name: "Hardik Raj", branch: "AIML", section: "T", departments: ["Creative"] },
@@ -444,12 +606,15 @@
             { name: "Jatin", branch: "AIDS", section: "L", departments: ["Event"] },
             { name: "Jatin Jaiswal", branch: "IT", section: "E", departments: ["Content","Creative"] },
             { name: "Jitika Bansal", branch: "AIDS", section: "N", departments: ["Event","Graphics","PR & Sponsorship"] },
+            { name: "Jitinpal Singh", branch: "IT", section: "S", departments: ["Technical"] },
             { name: "Kajal Verma", branch: "AIML", section: "J", departments: ["Creative"] },
+            { name: "Kartik Mishra", branch: "CSE", section: "B", departments: ["Event"] },
             { name: "Kartikeya Sharma", branch: "CST", section: "V", departments: ["Event","Content","PR & Sponsorship"] },
             { name: "Kashvi Sharma", branch: "IT", section: "E", departments: ["PR & Sponsorship","Content"] },
             { name: "Kashvi Verma", branch: "ECE", section: "D", departments: ["Video Editing","Technical"] },
             { name: "Kaveri", branch: "IT", section: "E", departments: ["Creative"] },
             { name: "Kavya Gujral", branch: "AIDS", section: "M", departments: ["Technical","Event"] },
+            { name: "Kaya", branch: "AIML", section: "I", departments: ["Creative","Event"] },
             { name: "Ketki", branch: "CSE", section: "A", departments: ["Anchoring"] },
             { name: "Khushal Jain", branch: "AIDS", section: "L", departments: ["Technical","Event"] },
             { name: "Khushi Gupta", branch: "IT", section: "F", departments: ["Technical","Anchoring","Creative"] },
@@ -458,6 +623,7 @@
             { name: "Kinjal Gupta", branch: "AIDS", section: "L", departments: ["Technical","Creative"] },
             { name: "Krishna Saxena", branch: "IT", section: "E", departments: ["PR & Sponsorship","Event"] },
             { name: "Krishna Sinha", branch: "CST", section: "V", departments: ["Event","PR & Sponsorship"] },
+            { name: "Krishna Verma", branch: "ME", section: "G&H", departments: ["Anchoring"] },
             { name: "Kritarth Shukla", branch: "AIML", section: "I", departments: ["Technical"] },
             { name: "Kriti Jain", branch: "AIDS", section: "M", departments: ["Event"] },
             { name: "Lakshay Murthy", branch: "IT", section: "S", departments: ["Technical","Event","PR & Sponsorship"] },
@@ -471,6 +637,7 @@
             { name: "Mayank Yadav", branch: "CS", section: "W", departments: ["Technical"] },
             { name: "MD Anwar", branch: "CSE", section: "A", departments: ["Technical"] },
             { name: "Meenakshi Saun", branch: "IT", section: "F", departments: ["Technical","Creative"] },
+            { name: "Mehran", branch: "IT", section: "F", departments: ["Technical"] },
             { name: "Mohd Asad Ahmad", branch: "AIML", section: "J", departments: ["Event"] },
             { name: "Mohd. Kaif", branch: "AIML", section: "K", departments: ["Content"] },
             { name: "Mohit Chhabra", branch: "AIML", section: "T", departments: ["Content"] },
@@ -482,12 +649,14 @@
             { name: "Namit Bisht", branch: "CSE", section: "A", departments: ["Technical"] },
             { name: "Nikunj Malik", branch: "AIML", section: "I", departments: ["Technical","Event"] },
             { name: "Nirbhay", branch: "CSE", section: "Q", departments: ["Technical","Social Media","Video Editing","Graphics"] },
-            { name: "Nisha Kumari", branch: "CSE", section: "A", departments: ["Technical", "Creative"] },
+            { name: "Nisha Kumari", branch: "CSE", section: "A", departments: ["Technical","Creative"] },
+            { name: "Nishtha Sharma", branch: "AIDS", section: "M", departments: ["Event"] },
             { name: "Nitin Kumar", branch: "CSE", section: "B", departments: ["Technical"] },
             { name: "Niya Sharma", branch: "CS", section: "P", departments: ["Graphics"] },
             { name: "Niyati Rawat", branch: "IT", section: "E", departments: ["Graphics","Video Editing"] },
             { name: "Ojassv Manchanda", branch: "AIDS", section: "M", departments: ["Graphics"] },
             { name: "Palak Sharma", branch: "IT", section: "F", departments: ["Anchoring","Content"] },
+            { name: "Parthi Sharma", branch: "AIML", section: "I", departments: ["Technical","Anchoring"] },
             { name: "Piyush", branch: "AIML", section: "J", departments: ["Technical"] },
             { name: "Prachi", branch: "CST", section: "V", departments: ["Technical","PR & Sponsorship","Creative"] },
             { name: "Prajna Sharma", branch: "AIDS", section: "M", departments: ["Creative","Graphics"] },
@@ -504,12 +673,15 @@
             { name: "Rashi", branch: "CSE", section: "Q", departments: ["Technical"] },
             { name: "Ravi Joshi", branch: "IT", section: "F", departments: ["Social Media"] },
             { name: "Riddhi Arora", branch: "CS", section: "W", departments: ["Technical"] },
+            { name: "Riya Sharma", branch: "CSE", section: "B", departments: ["Creative","Event"] },
             { name: "Ronit", branch: "CS", section: "W", departments: ["Technical","Event"] },
             { name: "Rudraksh Gupta", branch: "CST", section: "O", departments: ["PR & Sponsorship","Event"] },
             { name: "Rudrakshi", branch: "CSE", section: "C", departments: ["Technical","Creative"] },
             { name: "Sachin Gupta", branch: "CST", section: "V", departments: ["Event"] },
+            { name: "Saksham Saxena", branch: "AIML", section: "I", departments: ["Technical"] },
             { name: "Sakshi", branch: "CST", section: "V", departments: ["Technical"] },
-            { name: "Sanchit Binwal", branch: "CS", section: "W", departments: ["Graphics", "Event"] },
+            { name: "Sanchit Binwal", branch: "CS", section: "W", departments: ["Graphics","Event"] },
+            { name: "Sanvi", branch: "CS", section: "W", departments: ["Technical"] },
             { name: "Sarthak Jain", branch: "CS", section: "W", departments: ["Event"] },
             { name: "Saumay Dwivedi", branch: "CSE", section: "A", departments: ["Technical","Event"] },
             { name: "Saurav Mishra", branch: "ECE", section: "D", departments: ["Anchoring"] },
@@ -521,7 +693,7 @@
             { name: "Shivam Panwar", branch: "CSE", section: "A", departments: ["Technical","Event"] },
             { name: "Shlok", branch: "AIDS", section: "U", departments: ["Content"] },
             { name: "Shreeyash Khandelwal", branch: "CS", section: "P", departments: ["Technical","Anchoring"] },
-            { name: "Shresth", branch: "IT", section: "E", departments: ["Content", "Creative", "Event"] },
+            { name: "Shresth", branch: "IT", section: "E", departments: ["Content","Creative","Event"] },
             { name: "Shresth Malik", branch: "AIML", section: "T", departments: ["Content"] },
             { name: "Shreya Aggarwal", branch: "AIML", section: "I", departments: ["Technical","Event"] },
             { name: "Shreya Gupta", branch: "CSE", section: "A", departments: ["Technical","Anchoring"] },
@@ -536,14 +708,15 @@
             { name: "Subham Prakash Mishra", branch: "CST", section: "O", departments: ["Technical"] },
             { name: "Suhani Chaudhary", branch: "ME", section: "G&H", departments: ["Social Media","Video Editing","Content"] },
             { name: "Surya Chauhan", branch: "AIML", section: "I", departments: ["Technical"] },
-            { name: "Syed Altamash", branch: "AIML", section: "T", departments: ["Technical", "Graphics"] },
+            { name: "Syed Altamash", branch: "AIML", section: "T", departments: ["Technical","Graphics"] },
+            { name: "Tanish Paraswal", branch: "CSE", section: "A", departments: ["Technical"] },
             { name: "Tanishqa Rani", branch: "CS", section: "P", departments: ["Technical","Event"] },
             { name: "Taniya Garg", branch: "AIDS", section: "N", departments: ["Technical","Creative","Event"] },
             { name: "Tanmay Parida", branch: "CS", section: "W", departments: ["PR & Sponsorship","Event"] },
             { name: "Tripti Thakur", branch: "CS", section: "W", departments: ["Technical"] },
             { name: "Udit bansal", branch: "CS", section: "W", departments: ["Graphics"] },
             { name: "Ujjwal Sharma", branch: "AIDS", section: "U", departments: ["Technical"] },
-            { name: "Ujjwal Singh", branch: "AIML", section: "K", departments: ["Technical", "Event"] },
+            { name: "Ujjwal Singh", branch: "AIML", section: "K", departments: ["Technical","Event"] },
             { name: "Vaman Jangra", branch: "AIDS", section: "L", departments: ["Event"] },
             { name: "Vansh Gairola", branch: "CST", section: "V", departments: ["PR & Sponsorship"] },
             { name: "Vansh Gupta", branch: "ECE", section: "R", departments: ["Technical","Anchoring"] },
@@ -772,7 +945,7 @@
         });
 
         // Bind custom cursor hover states to interactive elements
-        document.querySelectorAll('.recruit-card, .dept-card, .tech-tag-item, .tech-highlight-card, .results-check-btn, .results-dismiss-btn, .results-close-btn, .clear-search-btn, .selection-select, .reset-filters-btn').forEach(el => {
+        document.querySelectorAll('.recruit-card, .dept-card, .tech-tag-item, .tech-highlight-card, .results-check-btn, .results-dismiss-btn, .results-close-btn, .clear-search-btn, .selection-select, .reset-filters-btn, .btn-escape-primary, .btn-escape-secondary, .btn-escape-ghost, .btn-escape-modal-primary, .btn-escape-modal-secondary, .escape-perk-item, .fest-hype-pill').forEach(el => {
             el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
             el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
         });
