@@ -573,6 +573,7 @@
             { name: "Bhavya Jain", branch: "ME", section: "G&H", departments: ["Graphics"] },
             { name: "Bhoomika", branch: "AIDS", section: "N", departments: ["Event","Creative"] },
             { name: "Bhumika Kandpal", branch: "AIDS", section: "N", departments: ["Technical","PR & Sponsorship","Creative"] },
+            { name: "Chahat Pandey", branch: "IT", section: "E", departments: ["Creative"] },
             { name: "Chetanya Verma", branch: "AIML", section: "T", departments: ["Technical","Social Media","Video Editing"] },
             { name: "Daksh Jain", branch: "CST", section: "O", departments: ["Video Editing"] },
             { name: "Daksh Kaushik", branch: "AIML", section: "T", departments: ["Technical"] },
