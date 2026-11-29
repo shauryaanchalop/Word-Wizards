@@ -523,6 +523,7 @@
         // Official list of selected members of Word Wizards from Auditions
         // Details: name, branch, and section (no department system)
         const selectedStudentsList = [
+            { name: "Aakash Gaur", branch: "ECE", section: "R", departments: ["PR & Sponsorship"] },
             { name: "Aarush Jain", branch: "CSE", section: "A", departments: ["Technical"] },
             { name: "Aashu Kumari", branch: "IT", section: "E", departments: ["Creative"] },
             { name: "Aastha Pandey", branch: "IT", section: "F", departments: ["Anchoring"] },
@@ -700,6 +701,7 @@
             { name: "Shubhmay Pradhan", branch: "CSE", section: "C", departments: ["Technical"] },
             { name: "Siddharth Singh", branch: "AIDS", section: "L", departments: ["Technical","Event"] },
             { name: "Siddhi Dhawan", branch: "CSE", section: "A", departments: ["Technical","Content"] },
+            { name: "Siddhi Goyal", branch: "ECE", section: "R", departments: ["PR & Sponsorship"] },
             { name: "Snigdha Khanna", branch: "ECE", section: "D", departments: ["Technical"] },
             { name: "Soumya Yadav", branch: "AIML", section: "T", departments: ["Content"] },
             { name: "Subham Prakash Mishra", branch: "CST", section: "O", departments: ["Technical"] },

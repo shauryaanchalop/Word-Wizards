@@ -26,7 +26,7 @@ Word Wizards is the official First-Year Student Development Society of **Akhiles
 
 This website serves as the society's digital headquarters, featuring:
 
-* **Audition Results & Selected Members Portal** (202 Members with Search, Department, Branch & Section Filters, and Sorting)
+* **Audition Results & Selected Members Portal** (204 Members with Search, Department, Branch & Section Filters, and Sorting)
 * **Escape Room 3.0 Showcase** (Flagship Event of UTKARSH 2k27 Coming Soon Showcase & Interactive Teaser)
 * **Council Generations** (Interactive Council 3.0, Council 2.0, and Council 1.0 Portfolios)
 * **Society Vision & Departments**
@@ -48,7 +48,7 @@ Visit the official website:
 ## 🚀 Key Features
 
 ### 🎓 Selected Members & Audition Results Portal
-* **202 Selected Members**: Complete official roster of inducted students with Branch, Section, and Department badges.
+* **204 Selected Members**: Complete official roster of inducted students with Branch, Section, and Department badges.
 * **9 Society Departments**: Direct mappings for Technical, Anchoring, Creative, Content, Event, PR & Sponsorship, Social Media, Video Editing, and Graphics, supporting students in multiple departments.
 * **Instant Smart Search**: Clean, real-time search field allowing queries by student name or department keyword.
 * **Department Filter Dropdown**: Filter students specifically across any of the 9 society departments.
