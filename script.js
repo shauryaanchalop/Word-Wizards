@@ -586,6 +586,7 @@
             { name: "Divyanshi", branch: "CS", section: "P", departments: ["Technical","Event"] },
             { name: "Divyanshi Malik", branch: "IT", section: "F", departments: ["Event"] },
             { name: "Divyanshu Tiwari", branch: "AIML", section: "I", departments: ["PR & Sponsorship"] },
+            { name: "Dushyant Sharma", branch: "IT", section: "S", departments: ["Technical"] },
             { name: "Farhan", branch: "AIDS", section: "M", departments: ["Technical","Graphics","PR & Sponsorship"] },
             { name: "Farhan Ahmed", branch: "AIML", section: "J", departments: ["Technical"] },
             { name: "Garv Chawla", branch: "AIDS", section: "N", departments: ["Technical","Event","Creative"] },
