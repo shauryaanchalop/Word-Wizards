@@ -643,6 +643,7 @@
             { name: "Mohd. Kaif", branch: "AIML", section: "K", departments: ["Content"] },
             { name: "Mohit Chhabra", branch: "AIML", section: "T", departments: ["Content"] },
             { name: "Mourya Aditya", branch: "CSE", section: "A", departments: ["Technical","Creative"] },
+            { name: "N Saurabbh Kumar", branch: "AIDS", section: "M", departments: ["PR & Sponsorship"] },
             { name: "Naitik Malhotra", branch: "CST", section: "V", departments: ["Technical","PR & Sponsorship"] },
             { name: "Naman Agarwal", branch: "IT", section: "E", departments: ["Event"] },
             { name: "Naman Jain", branch: "ECE", section: "R", departments: ["Technical"] },
