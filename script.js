@@ -684,7 +684,6 @@
             { name: "Sanvi", branch: "CS", section: "W", departments: ["Technical"] },
             { name: "Sarthak Jain", branch: "CS", section: "W", departments: ["Event"] },
             { name: "Saumay Dwivedi", branch: "CSE", section: "A", departments: ["Technical","Event"] },
-            { name: "Saurav Mishra", branch: "ECE", section: "D", departments: ["Anchoring"] },
             { name: "Shaibal Chakraborty", branch: "CSE", section: "Q", departments: ["Technical","Graphics"] },
             { name: "Shaz Ahmed", branch: "CSE", section: "B", departments: ["Technical"] },
             { name: "Shiva Jaiswal", branch: "CSE", section: "A", departments: ["Technical","Anchoring"] },
